@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rainfall AI Monitoring System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+   
+</head>
+
+<body>
+
+    <header>
+        <h1>🌦 Rainfall AI Monitoring System</h1>
+        <p>ESP32 Live Sensor Monitoring & AI Prediction</p>
+    </header>
+
+    <main>
+
+        <!-- Connection Status -->
+        <section class="status-card">
+            <div>
+                <span class="status-dot" id="statusDot"></span>
+                <span id="connectionStatus">Connecting to ESP32...</span>
+            </div>
+
+            <div class="ip-info">
+                ESP32:
+                <strong>10.134.180.176</strong>
+            </div>
+        </section>
+
+
+        <!-- Sensor Cards -->
+        <section class="sensor-grid">
+
+            <div class="sensor-card">
+                <div class="icon">🌡️</div>
+                <h3>Temperature</h3>
+                <p id="temperature">--</p>
+                <span>°C</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="icon">💧</div>
+                <h3>Humidity</h3>
+                <p id="humidity">--</p>
+                <span>%</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="icon">🌬️</div>
+                <h3>Pressure</h3>
+                <p id="pressure">--</p>
+                <span>hPa</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="icon">☁️</div>
+                <h3>Smoke</h3>
+                <p id="smoke">--</p>
+                <span>ppm</span>
+            </div>
+
+        </section>
+
+
+        <!-- Rainfall Prediction -->
+        <section class="prediction-card">
+
+            <h2>🌧 Rainfall Prediction</h2>
+
+            <div id="prediction" class="prediction">
+                Waiting for AI prediction...
+            </div>
+
+            <div class="probability-container">
+
+                <p>
+                    Probability:
+                    <strong id="probability">--</strong>%
+                </p>
+
+                <div class="progress-bar">
+                    <div id="progress" class="progress"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Historical Chart -->
+      <section class="history-card">
+
+    <h2>📊 Previous Data (5 Minute Interval)</h2>
+
+    <div class="table-container">
+
+        <table id="historyTable">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Temperature</th>
+                    <th>Humidity</th>
+                    <th>Pressure</th>
+                    <th>Smoke</th>
+                    <th>Rainfall Prediction</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+        <!-- Download Section -->
+        <section class="download-card">
+
+            <h2>📥 Historical Data</h2>
+
+            <p>
+                Download all previously stored sensor readings
+                and rainfall predictions.
+            </p>
+
+            <button id="downloadCSV">
+                ⬇ Download CSV
+            </button>
+
+            <button id="clearData">
+                🗑 Clear Stored Data
+            </button>
+
+        </section>
+
+
+        <!-- Last Update -->
+        <section class="update-card">
+
+            <p>
+                Last Update:
+                <strong id="lastUpdate">--</strong>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            ESP32 → Flask AI → Rainfall Prediction
+        </p>
+
+        <p>
+            AI Server:
+            <strong>10.134.180.46:5000</strong>
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
